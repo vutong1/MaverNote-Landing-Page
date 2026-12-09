@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Bot, Asterisk, Heart, Copy, Check, Landmark } from 'lucide-react';
+import { Heart, Copy, Check, Landmark } from 'lucide-react';
 import './landing.css';
 
 const appUrl = (process.env.NEXT_PUBLIC_MAVERNOTE_URL || 'https://mavernote.com').replace(/\/+$/, '');
@@ -1022,20 +1022,7 @@ export default function LandingPage() {
           <p>From solo makers to growing teams, free for everyone.</p>
         </Reveal>
         <Reveal delay={100}>
-          <div className="landing-logos">
-            {[
-              { name: 'Agentify', icon: <Bot size={16} aria-hidden /> },
-              { name: 'Codify', icon: '◆' },
-              { name: 'Identify', icon: <Asterisk size={16} aria-hidden /> },
-              { name: 'Flexify', icon: '◻' },
-              { name: 'Landify', icon: '◈' },
-            ].map((logo) => (
-              <div key={logo.name} className="logo-item">
-                <span className="logo-icon">{logo.icon}</span>
-                {logo.name}
-              </div>
-            ))}
-          </div>
+          <p className="landing-founders">MaverNote founded by Vu Tong &amp; Quoc Le</p>
         </Reveal>
       </section>
 
@@ -1292,7 +1279,6 @@ export default function LandingPage() {
               MaverNote
             </Link>
             <p>Free, open-source, AI-powered task management and productivity platform for teams who ship.</p>
-            <p>MaverNote founded by Vu Tong &amp; Quoc Le</p>
           </div>
 
           <div className="landing-footer-col">

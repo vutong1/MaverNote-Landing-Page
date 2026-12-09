@@ -618,33 +618,11 @@
   margin-bottom: 40px;
 }
 
-.landing-logos {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 48px;
-  flex-wrap: wrap;
-  padding: 20px 0;
-  opacity: 0.6;
-}
-
-.landing-logos .logo-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.landing-social-proof .landing-founders {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--landing-text-primary);
-  letter-spacing: -0.02em;
-}
-
-.landing-logos .logo-icon {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--landing-text-secondary);
+  margin-bottom: 0;
 }
 
 /* ── Feature sections ────────────────────────── */
@@ -1287,9 +1265,6 @@
   }
   .landing-tabs {
     flex-wrap: wrap;
-  }
-  .landing-logos {
-    gap: 24px;
   }
 }
 
