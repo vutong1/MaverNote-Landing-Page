@@ -7,7 +7,6 @@ import './landing.css';
 
 const appUrl = (process.env.NEXT_PUBLIC_MAVERNOTE_URL || 'https://mavernote.com').replace(/\/+$/, '');
 const appLinks = {
-  login: appUrl + '/login',
   privacy: appUrl + '/privacy',
 };
 
@@ -785,8 +784,8 @@ export default function LandingPage() {
           </div>
 
           <div className="landing-nav-actions">
-            <a href={appLinks.login} className="landing-btn-login">
-              <span className="hide-mobile">Login</span>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="landing-btn-source">
+              GitHub Open Source
             </a>
             <a href={donateUrl} target="_blank" rel="noopener noreferrer" className="landing-btn-donate nav-donate" aria-label="Donate via PayPal">
               <Heart size={14} aria-hidden />
@@ -796,6 +795,8 @@ export default function LandingPage() {
               className={`landing-nav-hamburger ${mobileMenuOpen ? 'open' : ''}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="landing-mobile-menu"
             >
               <span></span>
               <span></span>
@@ -805,7 +806,7 @@ export default function LandingPage() {
         </div>
 
         {/* Mobile Dropdown Menu */}
-        <div className={`landing-mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
+        <div id="landing-mobile-menu" className={`landing-mobile-menu ${mobileMenuOpen ? 'open' : ''}`} inert={!mobileMenuOpen}>
           <div className="landing-mobile-menu-links">
             {['Home', 'Docs', 'Integrations', 'Pricing', 'Donate'].map((link) => (
               <Link 
@@ -819,20 +820,13 @@ export default function LandingPage() {
             ))}
             <div className="landing-mobile-menu-divider" />
             <a
-              href={appLinks.login}
-              className="landing-mobile-menu-link login-link"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Login
-            </a>
-            <a
               href={repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="landing-mobile-menu-link"
+              className="landing-mobile-menu-link source-link"
               onClick={() => setMobileMenuOpen(false)}
             >
-              GitHub
+              GitHub Open Source
             </a>
           </div>
         </div>
@@ -1298,6 +1292,7 @@ export default function LandingPage() {
               MaverNote
             </Link>
             <p>Free, open-source, AI-powered task management and productivity platform for teams who ship.</p>
+            <p>MaverNote founded by Vu Tong &amp; Quoc Le</p>
           </div>
 
           <div className="landing-footer-col">

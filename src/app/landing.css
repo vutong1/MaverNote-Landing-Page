@@ -138,7 +138,7 @@
   gap: 12px;
 }
 
-.landing-btn-login {
+.landing-btn-source {
   text-decoration: none;
   color: var(--landing-text-secondary);
   font-size: 14px;
@@ -147,7 +147,7 @@
   border-radius: 10px;
   transition: color 0.2s;
 }
-.landing-btn-login:hover {
+.landing-btn-source:hover {
   color: var(--landing-text-primary);
 }
 
@@ -2410,7 +2410,7 @@
   .landing-nav-hamburger {
     display: flex;
   }
-  .landing-btn-login {
+  .landing-btn-source {
     display: none !important;
   }
 }
@@ -2494,12 +2494,12 @@
   margin: 8px 16px;
 }
 
-.landing-mobile-menu-link.login-link {
+.landing-mobile-menu-link.source-link {
   color: var(--landing-purple-light);
   font-weight: 600;
 }
 
-.landing-mobile-menu-link.login-link:hover {
+.landing-mobile-menu-link.source-link:hover {
   background: rgba(120, 8, 255, 0.1);
   color: var(--landing-text-primary);
 }

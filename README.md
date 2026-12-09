@@ -18,7 +18,7 @@ Open `http://localhost:3000`.
 
 ## Configure app links and build
 
-Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_MAVERNOTE_URL` to the URL of the running MaverNote app so the login, signup, and privacy links reach that deployment. The newsletter and placeholder links are carried over from the source page.
+Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_MAVERNOTE_URL` to the URL of the running MaverNote app so the privacy links reach that deployment. The newsletter and placeholder links are carried over from the source page.
 
 Run `npm run build` to generate the static site in `out/`. For a GitHub Pages project site at `https://USERNAME.github.io/REPO_NAME/`, set `NEXT_PUBLIC_BASE_PATH=/REPO_NAME` before building and publish the contents of `out/`. Leave the base path empty for a root domain.
 
