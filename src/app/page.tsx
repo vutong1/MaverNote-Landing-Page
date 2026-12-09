@@ -14,7 +14,7 @@ const appLinks = {
   privacy: appUrl + '/privacy',
 };
 
-const repoUrl = 'https://github.com/VuTong869/MaverNote';
+const repoUrl = 'https://github.com/vutong1/MaverNote';
 const donateUrl = 'https://paypal.me/tongnamtuanvu';
 const bankDetails = [
   { label: 'Bank name', value: 'ASIA COMMERCIAL JOINT STOCK BANK' },
