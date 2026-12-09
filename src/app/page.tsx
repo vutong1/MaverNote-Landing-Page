@@ -2,15 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Bot, Asterisk, Heart, Copy, Check, Landmark } from 'lucide-react';
 import './landing.css';
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const appUrl = (process.env.NEXT_PUBLIC_MAVERNOTE_URL || 'https://mavernote.com').replace(/\/+$/, '');
 const appLinks = {
   login: appUrl + '/login',
-  register: appUrl + '/register',
   privacy: appUrl + '/privacy',
 };
 
@@ -22,10 +19,6 @@ const bankDetails = [
   { label: 'Account number', value: '1690578888' },
   { label: 'Account name', value: 'TONG NAM TUAN VU' },
 ];
-
-function landingImage(name: string) {
-  return basePath + '/landing/' + name;
-}
 
 /* ─── Scroll-reveal hook ──────────────────────────────────────────── */
 function useReveal() {
@@ -163,19 +156,16 @@ function PlanningTableVisual() {
     {
       title: 'Create messaging structure',
       date: 'Mar 1 - 10',
-      avatar: landingImage('iTLjczQGRrbn8igTC8WGlsKrzDk.png'),
       score: '3',
     },
     {
       title: 'Compose project outline',
       date: 'Mar 5 - 15',
-      avatar: landingImage('H8hcvVEBapY8RrScL76c1JgKY.png'),
       score: null,
     },
     {
       title: 'Execute startup blueprint',
       date: 'Apr 12 - 15',
-      avatar: landingImage('zfqFn8UXaNwg9uQ8MHYFDZIJW8.png'),
       score: '4',
       docCount: '20',
     },
@@ -202,7 +192,6 @@ function PlanningTableVisual() {
                   <DocumentIcon /> {row.docCount}
                 </span>
               )}
-              <Image src={row.avatar} alt="avatar" width={20} height={20} className="landing-planning-avatar" />
               <span className="landing-planning-date">{row.date}</span>
             </div>
           </div>
@@ -291,11 +280,6 @@ function TimelineChartVisual() {
 }
 
 function WorkStagesVisual() {
-  const avatarImages = [
-    landingImage('r2WiR7zD0P2vUq9W2ZgEBYwYrQ.png'),
-    landingImage('dd62dYQNyyynWEmy6n61i7CltYc.jpg'),
-    landingImage('5AR5WjJxyvJ43labZsGKHxyRNaw.jpg'),
-  ];
 
   return (
     <div className="landing-stages-kanban-wrapper">
@@ -313,8 +297,6 @@ function WorkStagesVisual() {
             desc="This page showing user list for this product"
             subtaskDone={1} subtaskTotal={3}
             progressColor="var(--landing-yellow)"
-            avatars={avatarImages}
-            overflowText="+4"
           />
         </div>
 
@@ -331,8 +313,6 @@ function WorkStagesVisual() {
             desc="This page showing FAQ for this product"
             subtaskDone={3} subtaskTotal={5}
             progressColor="var(--landing-blue)"
-            avatars={avatarImages}
-            overflowText="+4"
           />
           <KanbanCard
             tags={[{ label: 'Review', cls: 'review' }, { label: 'UI Design', cls: 'ui-design' }]}
@@ -340,8 +320,6 @@ function WorkStagesVisual() {
             desc="This page showing helper center for this product"
             subtaskDone={7} subtaskTotal={8}
             progressColor="var(--landing-blue)"
-            avatars={avatarImages}
-            overflowText="+4"
           />
         </div>
       </div>
@@ -391,11 +369,6 @@ function AutomationVisual() {
 }
 
 function UseCaseVisual({ activeTab }: { activeTab: number }) {
-  const avatarImages = [
-    landingImage('r2WiR7zD0P2vUq9W2ZgEBYwYrQ.png'),
-    landingImage('H8hcvVEBapY8RrScL76c1JgKY.png'),
-    landingImage('5AR5WjJxyvJ43labZsGKHxyRNaw.jpg'),
-  ];
 
   if (activeTab === 0) {
     // Marketing Teams: Timeline view
@@ -438,7 +411,6 @@ function UseCaseVisual({ activeTab }: { activeTab: number }) {
             <span className="row-label">Landing page</span>
             <div className="track-bar-container">
               <div className="track-bar purple" style={{ left: '10%', width: '40%' }}>
-                <Image src={avatarImages[0]} alt="avatar" width={16} height={16} />
                 <span className="bar-text">Design wireframes</span>
               </div>
             </div>
@@ -448,7 +420,6 @@ function UseCaseVisual({ activeTab }: { activeTab: number }) {
             <span className="row-label">Final edit endorsement</span>
             <div className="track-bar-container">
               <div className="track-bar orange" style={{ left: '30%', width: '40%' }}>
-                <Image src={avatarImages[1]} alt="avatar" width={16} height={16} />
                 <span className="bar-text">Due Feb 1</span>
               </div>
             </div>
@@ -458,7 +429,6 @@ function UseCaseVisual({ activeTab }: { activeTab: number }) {
             <span className="row-label">Final edit endorsement</span>
             <div className="track-bar-container">
               <div className="track-bar blue" style={{ left: '50%', width: '40%' }}>
-                <Image src={avatarImages[2]} alt="avatar" width={16} height={16} />
                 <span className="bar-text">Review content</span>
               </div>
             </div>
@@ -499,9 +469,6 @@ function UseCaseVisual({ activeTab }: { activeTab: number }) {
                 <span className="bug-badge red">High</span>
               </div>
               <div className="card-title">Database CPU Spike</div>
-              <div className="card-footer">
-                <Image src={avatarImages[2]} alt="avatar" width={16} height={16} />
-              </div>
             </div>
           </div>
           {/* Column 2 */}
@@ -512,9 +479,6 @@ function UseCaseVisual({ activeTab }: { activeTab: number }) {
                 <span className="bug-badge red">Critical</span>
               </div>
               <div className="card-title">Fix Memory Leak in API</div>
-              <div className="card-footer">
-                <Image src={avatarImages[0]} alt="avatar" width={16} height={16} />
-              </div>
             </div>
           </div>
           {/* Column 3 */}
@@ -525,9 +489,6 @@ function UseCaseVisual({ activeTab }: { activeTab: number }) {
                 <span className="bug-badge green">Resolved</span>
               </div>
               <div className="card-title">Broken SSO Redirect</div>
-              <div className="card-footer">
-                <Image src={avatarImages[1]} alt="avatar" width={16} height={16} />
-              </div>
             </div>
           </div>
         </div>
@@ -662,34 +623,14 @@ function PricingSproutIcon({ active }: { active?: boolean }) {
   );
 }
 
-function TestimonialCard({ quote, author, role, avatar }: { quote: string; author: string; role: string; avatar: string }) {
-  return (
-    <div className="landing-testimonial-card">
-      <div className="landing-testimonial-pattern" style={{ backgroundImage: "url(" + landingImage('PaH10L7Y7EOc4eScQUuExPmuQ.png') + ")" }} />
-      <p className="landing-testimonial-text">“{quote}”</p>
-      <div className="landing-testimonial-author">
-        <div className="landing-testimonial-avatar">
-          <Image src={avatar} alt={author} width={36} height={36} style={{ objectFit: 'cover', borderRadius: '50%' }} />
-        </div>
-        <div className="landing-testimonial-info">
-          <h4 className="landing-testimonial-name">{author}</h4>
-          <p className="landing-testimonial-role">{role}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ─── Kanban Card Component ───────────────────────────────────────── */
-function KanbanCard({ tags, title, desc, subtaskDone, subtaskTotal, progressColor, avatars, overflowText }: {
+function KanbanCard({ tags, title, desc, subtaskDone, subtaskTotal, progressColor }: {
   tags: { label: string; cls: string }[];
   title: string;
   desc: string;
   subtaskDone: number;
   subtaskTotal: number;
   progressColor: string;
-  avatars: string[];
-  overflowText?: string;
 }) {
   return (
     <div className="landing-kanban-card">
@@ -717,16 +658,6 @@ function KanbanCard({ tags, title, desc, subtaskDone, subtaskTotal, progressColo
       <div className="landing-kanban-card-footer">
         <div className="landing-kanban-card-comments">
           <MessageIcon /> 12
-        </div>
-        <div className="landing-kanban-card-avatars">
-          {avatars.map((src, i) => (
-            <Image key={i} src={src} alt="avatar" width={24} height={24} style={{ borderRadius: '50%', border: '2px solid var(--landing-bg-card-hover)', marginLeft: i > 0 ? -6 : 0, objectFit: 'cover' }} />
-          ))}
-          {overflowText && (
-            <span className="landing-kanban-card-avatar-overflow">
-              {overflowText}
-            </span>
-          )}
         </div>
       </div>
     </div>
@@ -790,51 +721,6 @@ export default function LandingPage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const avatarImages = [
-    landingImage('5AR5WjJxyvJ43labZsGKHxyRNaw.jpg'),
-    landingImage('H8hcvVEBapY8RrScL76c1JgKY.png'),
-    landingImage('MERjg8hlRV3juxAX1aCaOgI9KHo.png'),
-    landingImage('r2WiR7zD0P2vUq9W2ZgEBYwYrQ.png'),
-  ];
-
-  const testimonials = [
-    {
-      quote: "MaverNote has revolutionized my productivity at Tech Innovators. I get more done in less time!",
-      author: "David Johnson",
-      role: "Founder, Tech Innovators",
-      avatar: landingImage('SiHj8IXtMQ0A70pTrI5LN5msw.jpg'),
-    },
-    {
-      quote: "I can't imagine managing my tasks at ABC Inc. without MaverNote. It's a game-changer!",
-      author: "Sarah Johnson",
-      role: "Project Manager, Success INC",
-      avatar: landingImage('iTLjczQGRrbn8igTC8WGlsKrzDk.png'),
-    },
-    {
-      quote: "MaverNote is my go-to task manager at Tech Innovators. It keeps me organized and on track every day.",
-      author: "Emily Smith",
-      role: "Ceo-Founder, Tech Innovators",
-      avatar: landingImage('5AR5WjJxyvJ43labZsGKHxyRNaw.jpg'),
-    },
-    {
-      quote: "I love the simplicity and power of MaverNote at Global Solutions. It's perfect for both work and personal tasks.",
-      author: "Jenny Parker",
-      role: "Designer, Creative Designs",
-      avatar: landingImage('vO4Lehy8EUVUWZLoikaQ86PqE.jpg'),
-    },
-    {
-      quote: "MaverNote's user-friendly interface at Creative Designs makes task management a breeze. Highly recommended!",
-      author: "Mark Thompson",
-      role: "CEO, Global Solutions",
-      avatar: landingImage('dd62dYQNyyynWEmy6n61i7CltYc.jpg'),
-    },
-    {
-      quote: "MaverNote's features are top-notch at Achieve Success Inc. It's the best tool for keeping my team on target.",
-      author: "John Deo",
-      role: "Founder, Carter's Boutique",
-      avatar: landingImage('zfqFn8UXaNwg9uQ8MHYFDZIJW8.png'),
-    },
-  ];
 
   const includedFeatures = [
     'Unlimited Workspaces & Kanban boards',
@@ -906,10 +792,6 @@ export default function LandingPage() {
               <Heart size={14} aria-hidden />
               Donate
             </a>
-            <a href={appLinks.register} className="landing-btn-primary nav-get-started">
-              <span className="hide-mobile">Get started free</span>
-              <span className="show-mobile">Get started</span>
-            </a>
             <button 
               className={`landing-nav-hamburger ${mobileMenuOpen ? 'open' : ''}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -942,13 +824,6 @@ export default function LandingPage() {
               onClick={() => setMobileMenuOpen(false)}
             >
               Login
-            </a>
-            <a
-              href={appLinks.register}
-              className="landing-mobile-menu-link mobile-only-small"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Get started free
             </a>
             <a
               href={repoUrl}
@@ -986,10 +861,7 @@ export default function LandingPage() {
 
         <Reveal delay={240}>
           <div className="landing-hero-ctas">
-            <a href={appLinks.register} className="landing-btn-primary" style={{ padding: '14px 32px', fontSize: 15 }}>
-              Get started free
-            </a>
-            <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="landing-btn-secondary" style={{ padding: '14px 32px', fontSize: 15 }}>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="landing-btn-primary" style={{ padding: '14px 32px', fontSize: 15 }}>
               View source on GitHub
             </a>
           </div>
@@ -1027,12 +899,6 @@ export default function LandingPage() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ color: 'var(--landing-text-dim)', cursor: 'pointer' }}><SettingsIcon /></span>
-                <div className="landing-preview-avatars">
-                  {avatarImages.slice(0, 3).map((src, i) => (
-                    <Image key={i} src={src} alt="user" width={28} height={28} priority style={{ borderRadius: '50%', border: '2px solid var(--landing-bg-card)', marginLeft: i > 0 ? -6 : 0, objectFit: 'cover' }} />
-                  ))}
-                  <span className="count">+4</span>
-                </div>
                 <button className="landing-preview-invite">
                   <SettingsIcon /> <span className="hide-mobile">Invite</span>
                 </button>
@@ -1078,7 +944,6 @@ export default function LandingPage() {
                     desc="Reviewing dashboard menu for the maily product"
                     subtaskDone={7} subtaskTotal={12}
                     progressColor="var(--landing-red)"
-                    avatars={avatarImages.slice(0, 2)}
                   />
                   <KanbanCard
                     tags={[{ label: 'Review', cls: 'review' }, { label: 'Testing', cls: 'testing' }]}
@@ -1086,7 +951,6 @@ export default function LandingPage() {
                     desc="Reviewing dashboard menu for the maily product"
                     subtaskDone={6} subtaskTotal={12}
                     progressColor="var(--landing-red)"
-                    avatars={avatarImages.slice(1, 4)}
                   />
                 </div>
 
@@ -1103,7 +967,6 @@ export default function LandingPage() {
                     desc="This page showing user list for this product"
                     subtaskDone={1} subtaskTotal={3}
                     progressColor="var(--landing-yellow)"
-                    avatars={avatarImages.slice(0, 2)}
                   />
                 </div>
 
@@ -1120,7 +983,6 @@ export default function LandingPage() {
                     desc="This page showing FAQ for this product"
                     subtaskDone={3} subtaskTotal={5}
                     progressColor="var(--landing-blue)"
-                    avatars={avatarImages.slice(2, 4)}
                   />
                   <KanbanCard
                     tags={[{ label: 'Review', cls: 'review' }, { label: 'UI Design', cls: 'ui-design' }]}
@@ -1128,7 +990,6 @@ export default function LandingPage() {
                     desc="This page showing helper center for this product"
                     subtaskDone={7} subtaskTotal={8}
                     progressColor="var(--landing-blue)"
-                    avatars={avatarImages.slice(0, 3)}
                   />
                 </div>
 
@@ -1145,7 +1006,6 @@ export default function LandingPage() {
                     desc="All about Foundation color for make the designer easy to work"
                     subtaskDone={7} subtaskTotal={12}
                     progressColor="var(--landing-green)"
-                    avatars={avatarImages.slice(1, 3)}
                   />
                   <KanbanCard
                     tags={[{ label: 'Branding', cls: 'branding' }, { label: 'Visual Identity', cls: 'visual-identity' }]}
@@ -1153,7 +1013,6 @@ export default function LandingPage() {
                     desc="Branding for the brand"
                     subtaskDone={6} subtaskTotal={12}
                     progressColor="var(--landing-green)"
-                    avatars={avatarImages.slice(0, 2)}
                   />
                 </div>
               </div>
@@ -1197,9 +1056,6 @@ export default function LandingPage() {
               <span className="landing-feature-eyebrow eyebrow-orange">Organize with Ease</span>
               <h2>Streamlined Task Management for Better Organization.</h2>
               <p>Simplify task management and delegation. Lists help teams quickly understand their tasks, determine priorities, and track deadlines.</p>
-              <a href={appLinks.register} className="landing-btn-feature">
-                Get started free <ArrowRightIcon />
-              </a>
             </div>
           </div>
         </Reveal>
@@ -1211,9 +1067,6 @@ export default function LandingPage() {
               <span className="landing-feature-eyebrow eyebrow-red">Visual Task Progression</span>
               <h2>Work Progression and Task Visualization</h2>
               <p>Visualize Work Progression Over Time. Effectively handle dependent, overlapping, and unscheduled tasks to create dependable team plans.</p>
-              <a href={appLinks.register} className="landing-btn-feature">
-                Get started free <ArrowRightIcon />
-              </a>
             </div>
             <div className="landing-feature-visual">
               <TimelineChartVisual />
@@ -1231,9 +1084,6 @@ export default function LandingPage() {
               <span className="landing-feature-eyebrow eyebrow-green">Work stages</span>
               <h2>By defining each work stage, you can easily identify priorities and pinpoint any obstacles in progress.</h2>
               <p>Move tasks through customizable workflows that match your team&apos;s process. Get real-time visibility into blockers and bottlenecks.</p>
-              <a href={appLinks.register} className="landing-btn-feature">
-                Get started free <ArrowRightIcon />
-              </a>
             </div>
           </div>
         </Reveal>
@@ -1245,9 +1095,6 @@ export default function LandingPage() {
               <span className="landing-feature-eyebrow eyebrow-violet">Automated approvals</span>
               <h2>Automate processes for approvals</h2>
               <p>Set up automated workflows to route tasks for approval, notify stakeholders, and keep projects moving without manual intervention.</p>
-              <a href={appLinks.register} className="landing-btn-feature">
-                Get started free <ArrowRightIcon />
-              </a>
             </div>
             <div className="landing-feature-visual">
               <AutomationVisual />
@@ -1286,37 +1133,10 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <a href={appLinks.register} className="landing-btn-primary">
-                Get started free <ArrowRightIcon />
-              </a>
             </div>
             <div className="landing-usecase-visual-wrapper">
               <UseCaseVisual activeTab={activeTab} />
             </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ═══════════ TESTIMONIALS ═══════════ */}
-      <section className="landing-testimonials" id="testimonials">
-        <Reveal>
-          <div className="landing-testimonials-header">
-            <span className="landing-feature-eyebrow eyebrow-pink-purple">OUR COMMUNITY</span>
-            <h2 className="landing-gradient-title">What people are saying</h2>
-          </div>
-        </Reveal>
-
-        <Reveal delay={100}>
-          <div className="landing-testimonials-grid">
-            {testimonials.map((t, idx) => (
-              <TestimonialCard
-                key={idx}
-                quote={t.quote}
-                author={t.author}
-                role={t.role}
-                avatar={t.avatar}
-              />
-            ))}
           </div>
         </Reveal>
       </section>
@@ -1358,10 +1178,7 @@ export default function LandingPage() {
                 ))}
               </ul>
               <div className="tier-actions">
-                <a href={appLinks.register} className="landing-btn-primary">
-                  Get started free
-                </a>
-                <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="landing-btn-secondary">
+                <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="landing-btn-primary">
                   View on GitHub
                 </a>
               </div>
