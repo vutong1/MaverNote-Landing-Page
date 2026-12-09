@@ -47,3 +47,7 @@ To donate by bank transfer, use these details:
 | SWIFT code | ASCBVNVXXXX |
 | Account number | 1690578888 |
 | Account name | Tong Nam Tuan Vu |
+
+## Authors
+
+MaverNote is created by **Vu Tong** and **Quoc Le**.
